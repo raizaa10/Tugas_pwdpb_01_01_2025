@@ -1,0 +1,144 @@
+<html>
+<head>
+<title>Menghitung Luas dan Keliling Bujur Sangkar</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e0ffe0 0%, #b6fcb6 100%);
+        margin: 0;
+        padding: 0;
+    }
+    form {
+        background: #fff;
+        padding: 28px 32px 24px 32px;
+        margin: 40px auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(80,200,120,0.13);
+        max-width: 420px;
+    }
+    h4 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #2e7d32;
+        letter-spacing: 1px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+    }
+    td {
+        padding: 8px 4px;
+        font-size: 15px;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 7px;
+        border-radius: 7px;
+        border: 1.5px solid #90ee90;
+        background: #eaffea;
+        color: #2e7d32;
+        font-size: 15px;
+        transition: border 0.2s;
+    }
+    input[type="text"]:focus {
+        border: 1.5px solid #43a047;
+        outline: none;
+    }
+    input[type="text"]:disabled {
+        background: #d0f5d0;
+        color: #43a047;
+    }
+    input[type="button"] {
+        padding: 10px 22px;
+        background: linear-gradient(90deg,#90ee90,#43a047);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(80,200,120,0.12);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+    input[type="button"]:hover {
+        background: linear-gradient(90deg,#43a047,#90ee90);
+        box-shadow: 0 4px 16px rgba(80,200,120,0.18);
+    }
+</style>
+<script type="text/javascript">
+    function hitungluaskeliling() {
+        var sisi = document.getElementById("sisi").value;
+        var luas = sisi * sisi;
+        var keliling = 4 * sisi;
+        document.getElementById("luas").value = luas;
+        document.getElementById("keliling").value = keliling;
+    }
+</script>
+</head>
+<body>
+    <div style="display:flex;justify-content:center;margin-top:24px;">
+        <canvas id="myCanvas" width="220" height="220" style="border:1.5px solid #43a047;background:#eaffea;border-radius:12px;box-shadow:0 2px 12px rgba(80,200,120,0.13);"></canvas>
+    </div>
+   <form autocomplete="off">
+    <h4>Menghitung Luas dan Keliling Bujur Sangkar</h4>
+     <table>
+        <tr>
+            <td>Sisi</td>
+            <td>:</td>
+            <td><input type="text" id="sisi" name="sisi" placeholder="cm"></td>
+        </tr>
+        <tr>
+            <td>Luas</td>
+            <td>:</td>
+            <td><input type="text"  id="luas" name="luas" disabled size="8" placeholder="cm²"></td>
+        </tr>
+        <tr>
+            <td>Keliling</td>
+            <td>:</td>
+            <td><input type="text"  id="keliling" name="keliling" disabled size="8" placeholder="cm"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td><input type="button" value="Hitung Luas & Keliling" onClick="hitungluaskeliling(); gambarBujurSangkar();"></td>
+        </tr>
+       </table>
+    </form>
+    <script type="text/javascript">
+        // Pastikan canvas kosong saat halaman dibuka
+        window.onload = function() {
+            var canvas = document.getElementById("myCanvas");
+            var ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        };
+        function gambarBujurSangkar() {
+            var canvas = document.getElementById("myCanvas");
+            var ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            var sisi = parseFloat(document.getElementById("sisi").value);
+            if (!isNaN(sisi) && sisi > 0) {
+                // Skala agar muat di canvas
+                var maxS = 160;
+                var scale = Math.min(maxS/sisi, 1);
+                var s = sisi * scale;
+                var x = (canvas.width - s) / 2;
+                var y = (canvas.height - s) / 2;
+                ctx.beginPath();
+                ctx.rect(x, y, s, s);
+                ctx.fillStyle = "#90ee90";
+                ctx.globalAlpha = 0.7;
+                ctx.fill();
+                ctx.globalAlpha = 1.0;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = "#43a047";
+                ctx.stroke();
+                // Label sisi
+                ctx.fillStyle = "#2e7d32";
+                ctx.font = "bold 15px Segoe UI, Arial";
+                ctx.fillText("Sisi: " + sisi, x + s/2 - 30, y - 10);
+            }
+        }
+    </script>
+</body>
+</html>

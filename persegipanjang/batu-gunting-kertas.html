@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Batu Gunting Kertas</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #d4fcd4, #a6f0a6);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #2e4a2e;
+    }
+    header {
+      background: #4caf50;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      margin: 30px auto;
+      max-width: 500px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>Batu Gunting Kertas</header>
+  <div class="container">
+    <h3>Pilih salah satu:</h3>
+    <button onclick="playRPS('batu')">🪨 Batu</button>
+    <button onclick="playRPS('gunting')">✂️ Gunting</button>
+    <button onclick="playRPS('kertas')">📄 Kertas</button>
+    <div id="rpsResult" class="result"></div>
+  </div>
+
+  <script>
+    function playRPS(playerChoice) {
+      const choices = ['batu', 'gunting', 'kertas'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+
+      if(playerChoice === computerChoice) {
+        result = "Seri! Komputer juga memilih " + computerChoice;
+      } else if(
+        (playerChoice === 'batu' && computerChoice === 'gunting') ||
+        (playerChoice === 'gunting' && computerChoice === 'kertas') ||
+        (playerChoice === 'kertas' && computerChoice === 'batu')
+      ) {
+        result = "Menang! Komputer memilih " + computerChoice;
+      } else {
+        result = "Kalah! Komputer memilih " + computerChoice;
+      }
+
+      document.getElementById("rpsResult").innerText = result;
+    }
+  </script>
+</body>
+</html>

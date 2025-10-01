@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+    <head>
+ 
+        //menghubungkan html dengan jquery
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <title>Membuat Game Snake Dengan HTML5 dan JQuery</title>    
+ 
+    </head>
+ 
+  <body style="margin:0;padding:0;background:linear-gradient(135deg,#e0ffe0 0%,#b6fcb6 100%);font-family:'Segoe UI',Arial,sans-serif;">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;">
+    <h2 style="color:#2e7d32;margin-top:32px;margin-bottom:8px;letter-spacing:1px;">Game Ular Tangga (Snake)</h2>
+    <div style="background:#fff;border-radius:18px;box-shadow:0 8px 32px rgba(80,200,120,0.13);padding:24px 32px 16px 32px;max-width:540px;">
+      <canvas id="ruang" width="500" height="500" style="background:#eaffea;border-radius:14px;box-shadow:0 2px 12px rgba(80,200,120,0.13);"></canvas>
+      <div id="skor" style="margin-top:12px;font-size:18px;color:#388e3c;font-weight:bold;text-align:center;"></div>
+      <div style="margin-top:10px;font-size:14px;color:#388e3c;text-align:center;">Gunakan tombol panah pada keyboard untuk menggerakkan ular.<br>Makan makanan untuk menambah skor!</div>
+    </div>
+    <div style="margin-top:18px;font-size:12px;color:#43a047;">&copy; 2025 | Kreasikan oleh GitHub Copilot</div>
+  </div>
+  <script type="text/javascript">
+            $(document).ready(function() {
+ 
+              // deklarasi
+              var ruang = $("#ruang")[0];
+              var ctx = ruang.getContext("2d");
+              var lebar = $("#ruang").width();
+              var tinggi = $("#ruang").height();
+ 
+              var cw = 10;
+              var tekan ;
+              var makanan;
+              var nilai;
+ 
+              //membuat cell aray untuk membuat ular
+              var array_ular; 
+ 
+              function init() {
+                tekan = "right"; //default direction
+                create_snake();
+                create_makanan(); //membuat makanan untuk ular
+                //nilai game
+                nilai = 0;
+ 
+                if (typeof game_loop != "undefined") clearInterval(game_loop);
+                game_loop = setInterval(paint, 60);
+            }
+ 
+            init();
+ 
+              // membuat ular
+              function create_snake() {
+                // menetapkan jumlah panjang awal ular
+                var length = 5; //panjang ular default
+                array_ular = [];
+                for (var i = length - 1; i >= 0; i--) {
+                  //membuat ular horizontal mulai dari arah kiri
+                  array_ular.push({ x: i, y: 0 });
+              }
+            }
+ 
+              //membuat makanan untuk ular
+              function create_makanan() {
+                makanan = {
+                  x: Math.round(Math.random() * (lebar - cw) / cw),
+                  y: Math.round(Math.random() * (tinggi - cw) / cw)
+              };
+            }
+ 
+              //pengaturan
+              function paint() {
+                // warna background
+                // background area
+                var grad = ctx.createLinearGradient(0,0,lebar,tinggi);
+                grad.addColorStop(0,"#e0ffe0");
+                grad.addColorStop(1,"#b6fcb6");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, lebar, tinggi);
+                ctx.strokeStyle = "#43a047";
+                ctx.lineWidth = 4;
+                ctx.strokeRect(0, 0, lebar, tinggi);
+ 
+                //membuat pergerakan untuk ular
+                var nx = array_ular[0].x;
+                var ny = array_ular[0].y;
+                if (tekan == "right") nx++;
+                else if (tekan == "left") nx--;
+                else if (tekan == "up") ny--;
+                else if (tekan == "down") ny++;
+ 
+                //memeriksa tabrakan
+                if (
+                  nx == -1 ||
+                  nx == lebar / cw ||
+                  ny == -1 ||
+                  ny == tinggi / cw ||
+                  cek_tabrakan(nx, ny, array_ular)
+                  ){
+ 
+                //restart game
+            init();
+            return;
+            }
+ 
+                //cek jika ular kena makanan/memakan makanan
+                if(nx == makanan.x && ny == makanan.y){
+ 
+                  var ekor = { x: nx, y: ny };
+                  nilai++;
+                  
+                  //membuat makanan yang baru
+                  create_makanan();
+                  
+              } else {
+                  var ekor = array_ular.pop();
+                  ekor.x = nx;
+                  ekor.y = ny;
+              }
+ 
+              array_ular.unshift(ekor);
+ 
+        // gambar ular
+        for (var i = 0; i < array_ular.length; i++) {
+          var c = array_ular[i];
+          paint_cell(c.x, c.y, i === 0 ? true : false);
+        }
+        // gambar makanan
+        paint_makanan(makanan.x, makanan.y);
+
+        // update skor di luar canvas
+        document.getElementById('skor').innerHTML = 'Skor: ' + nilai;
+            }
+ 
+
+
+      function paint_cell(x, y, isKepala) {
+        ctx.save();
+        ctx.beginPath();
+        var radius = isKepala ? cw * 0.7 : cw * 0.5;
+        var cx = x * cw + cw / 2;
+        var cy = y * cw + cw / 2;
+        ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = isKepala ? "#43a047" : "#90ee90";
+        ctx.shadowColor = isKepala ? "#388e3c" : "#b6fcb6";
+        ctx.shadowBlur = isKepala ? 10 : 4;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = isKepala ? 2.5 : 1.2;
+        ctx.strokeStyle = isKepala ? "#2e7d32" : "#e0ffe0";
+        ctx.stroke();
+        // Mata ular pada kepala
+        if(isKepala) {
+          ctx.beginPath();
+          ctx.arc(cx - radius/3, cy - radius/4, radius/7, 0, 2 * Math.PI);
+          ctx.arc(cx + radius/3, cy - radius/4, radius/7, 0, 2 * Math.PI);
+          ctx.fillStyle = "#fff";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(cx - radius/3, cy - radius/4, radius/14, 0, 2 * Math.PI);
+          ctx.arc(cx + radius/3, cy - radius/4, radius/14, 0, 2 * Math.PI);
+          ctx.fillStyle = "#222";
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function paint_makanan(x, y) {
+        ctx.beginPath();
+        ctx.arc(x * cw + cw/2, y * cw + cw/2, cw/2, 0, 2 * Math.PI);
+        ctx.fillStyle = "#ff7043";
+        ctx.shadowColor = "#ff7043";
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.closePath();
+      }
+ 
+            function cek_tabrakan(x, y, array) {
+                for (var i = 0; i < array.length; i++) {
+                  if (array[i].x == x && array[i].y == y) return true;
+              }
+              return false;
+            }
+ 
+              //kontrol ular dengan keyboard
+              $(document).keydown(function(e) {
+                var key = e.which;
+                if (key == "37" && tekan != "right") tekan = "left";
+                else if (key == "38" && tekan != "down") tekan = "up";
+                else if (key == "39" && tekan != "left") tekan = "right";
+                else if (key == "40" && tekan != "up") tekan = "down";
+            });
+            });
+ 
+            </script>
+ 
+ 
+        </body>
+</html>

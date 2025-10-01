@@ -1,0 +1,165 @@
+<html>
+<head>
+<title>Menghitung Luas dan Keliling Jajar Genjang</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e0ffe0 0%, #b6fcb6 100%);
+        margin: 0;
+        padding: 0;
+    }
+    form {
+        background: #fff;
+        padding: 28px 32px 24px 32px;
+        margin: 40px auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(80,200,120,0.13);
+        max-width: 420px;
+    }
+    h4 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #2e7d32;
+        letter-spacing: 1px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+    }
+    td {
+        padding: 8px 4px;
+        font-size: 15px;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 7px;
+        border-radius: 7px;
+        border: 1px solid #90ee90;
+        background: #eaffea;
+        color: #2e7d32;
+        font-size: 15px;
+        transition: border 0.2s;
+    }
+    input[type="text"]:focus {
+        border: 1.5px solid #43a047;
+        outline: none;
+    }
+    input[type="text"]:disabled {
+        background: #d0f5d0;
+        color: #43a047;
+    }
+    input[type="button"] {
+        padding: 10px 22px;
+        background: linear-gradient(90deg,#90ee90,#43a047);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(80,200,120,0.12);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+    input[type="button"]:hover {
+        background: linear-gradient(90deg,#43a047,#90ee90);
+        box-shadow: 0 4px 16px rgba(80,200,120,0.18);
+    }
+    .rumus {
+        background: #eaffea;
+        padding: 14px 20px;
+        border-radius: 10px;
+        margin: 40px auto 0 auto;
+        max-width: 420px;
+        font-size: 1.08em;
+        color: #2e7d32;
+        box-shadow: 0 2px 8px rgba(80,200,120,0.08);
+    }
+</style>
+<script type="text/javascript">
+    function hitungJajarGenjang() {
+        var panjang = parseFloat(document.getElementById("alas").value);
+        var lebar = parseFloat(document.getElementById("sisiB").value);
+        var tinggi = parseFloat(document.getElementById("tinggi").value);
+
+        var luas = panjang * tinggi;
+        var keliling = 2 * (panjang + lebar);
+
+        document.getElementById("luas").value = luas;
+        document.getElementById("keliling").value = keliling;
+    }
+</script>
+</head>
+<body>
+    <div class="rumus">
+        <b>Rumus Jajar Genjang:</b><br>
+        Luas = panjang × tinggi<br>
+        Keliling = 2 × (panjang + lebar)
+    </div>
+    <div style="display:flex;justify-content:center;margin-top:24px;">
+        <canvas id="myCanvas" width="260" height="140" style="background:#eaffea;border-radius:12px;box-shadow:0 2px 12px rgba(80,200,120,0.13);"></canvas>
+    </div>
+   <form>
+    <h4>Menghitung Luas dan Keliling Jajar Genjang</h4>
+      <table>
+         <tr>
+              <td>Panjang (sisi sejajar a)</td>
+              <td>:</td>
+              <td><input type="text" id="alas" name="alas"></td>
+         </tr>
+         <tr>
+              <td>Lebar (sisi sejajar b)</td>
+              <td>:</td>
+              <td><input type="text" id="sisiB" name="sisiB"></td>
+         </tr>
+         <tr>
+              <td>Tinggi</td>
+              <td>:</td>
+              <td><input type="text" id="tinggi" name="tinggi"></td>
+         </tr>
+         <tr>
+              <td>Luas</td>
+              <td>:</td>
+              <td><input type="text" id="luas" name="luas" disabled="true" size="10"></td>
+         </tr>
+         <tr>
+              <td>Keliling</td>
+              <td>:</td>
+              <td><input type="text" id="keliling" name="keliling" disabled="true" size="10"></td>
+         </tr>
+         <tr>
+              <td></td>
+              <td></td>
+              <td><input type="button" value="Hitung Luas & Keliling" onClick="hitungJajarGenjang()"></td>
+         </tr>
+        </table>
+    </form>
+    <script type="text/javascript">
+        // Gambar jajar genjang di canvas
+        var canvas = document.getElementById("myCanvas");
+        var ctx = canvas.getContext("2d");
+        // Koordinat titik-titik jajar genjang
+    ctx.beginPath();
+    ctx.moveTo(40, 100);   // Titik kiri bawah
+    ctx.lineTo(100, 40);   // Titik kiri atas
+    ctx.lineTo(200, 40);   // Titik kanan atas
+    ctx.lineTo(140, 100);  // Titik kanan bawah
+    ctx.closePath();
+    ctx.strokeStyle = "#43a047"; // hijau tua
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.fillStyle = "#90ee90"; // hijau muda
+    ctx.globalAlpha = 0.7;
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+
+    // Label sisi
+    ctx.fillStyle = "#2e7d32";
+    ctx.font = "bold 15px Segoe UI, Arial";
+    ctx.fillText("a", 65, 35);   // sisi atas
+    ctx.fillText("b", 20, 80);   // sisi kiri
+    ctx.fillText("a", 160, 115); // sisi bawah
+    ctx.fillText("b", 210, 80);  // sisi kanan
+    </script>
+</body>
+</html>

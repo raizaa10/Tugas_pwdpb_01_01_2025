@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Quiz Pilihan Ganda</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #d4fcd4, #a6f0a6);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #2e4a2e;
+    }
+    header {
+      background: #4caf50;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      margin: 30px auto;
+      max-width: 600px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #388e3c;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .quiz-question {
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>Quiz Pilihan Ganda</header>
+  <div class="container">
+    <div id="quizContainer"></div>
+    <div id="quizResult" class="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Siapa penemu listrik?",
+        options: ["Thomas Edison", "Albert Einstein", "Benjamin Franklin", "Isaac Newton"],
+        answer: "Benjamin Franklin"
+      },
+      {
+        question: "Ibu kota Indonesia adalah?",
+        options: ["Jakarta", "Bandung", "Surabaya", "Medan"],
+        answer: "Jakarta"
+      },
+      {
+        question: "Planet terbesar di tata surya?",
+        options: ["Mars", "Jupiter", "Saturnus", "Bumi"],
+        answer: "Jupiter"
+      }
+    ];
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    function loadQuiz() {
+      if(currentQuiz < quizData.length) {
+        const q = quizData[currentQuiz];
+        let html = `<div class="quiz-question"><b>${q.question}</b></div>`;
+        q.options.forEach(opt => {
+          html += `<button onclick="checkAnswer('${opt}')">${opt}</button><br>`;
+        });
+        document.getElementById("quizContainer").innerHTML = html;
+      } else {
+        document.getElementById("quizContainer").innerHTML = `
+          <h4>Quiz selesai!</h4>
+          <p>Skor akhir kamu: ${score}</p>
+          <button onclick="restartQuiz()">Ulangi Quiz 🔄</button>
+        `;
+        document.getElementById("quizResult").innerText = "";
+      }
+    }
+
+    function checkAnswer(selected) {
+      if(selected === quizData[currentQuiz].answer) {
+        score++;
+        document.getElementById("quizResult").innerText = "Jawaban benar! Skor: " + score;
+      } else {
+        document.getElementById("quizResult").innerText = "Jawaban salah! Skor: " + score;
+      }
+      currentQuiz++;
+      setTimeout(loadQuiz, 1000);
+    }
+
+    function restartQuiz() {
+      currentQuiz = 0;
+      score = 0;
+      document.getElementById("quizResult").innerText = "";
+      loadQuiz();
+    }
+
+    // load pertama kali
+    loadQuiz();
+  </script>
+</body>
+</html>

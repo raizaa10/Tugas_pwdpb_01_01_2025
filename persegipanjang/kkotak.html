@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menghitung Luas & Keliling Kotak</title>
+  <style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e0ffe0 0%, #b6fcb6 100%);
+        margin: 0;
+        padding: 0;
+    }
+    form {
+        background: #fff;
+        padding: 28px 32px 24px 32px;
+        margin: 40px auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(80,200,120,0.13);
+        max-width: 420px;
+    }
+    h4 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #2e7d32;
+        letter-spacing: 1px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+    }
+    td {
+        padding: 8px 4px;
+        font-size: 15px;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 7px;
+        border-radius: 7px;
+        border: 1.5px solid #90ee90;
+        background: #eaffea;
+        color: #2e7d32;
+        font-size: 15px;
+        transition: border 0.2s;
+    }
+    input[type="text"]:focus {
+        border: 1.5px solid #43a047;
+        outline: none;
+    }
+    input[type="text"]:disabled {
+        background: #d0f5d0;
+        color: #43a047;
+    }
+    input[type="button"] {
+        padding: 10px 22px;
+        background: linear-gradient(90deg,#90ee90,#43a047);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(80,200,120,0.12);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+    input[type="button"]:hover {
+        background: linear-gradient(90deg,#43a047,#90ee90);
+        box-shadow: 0 4px 16px rgba(80,200,120,0.18);
+    }
+
+    .container {
+      position: relative;
+      width: 300px;
+      height: 200px;
+      margin: 100px auto;
+      background-color: #f0f0f0;
+      border: 2px solid #ccc;
+    }
+
+    /* Kotak utama */
+    .box {
+      width: 100%;
+      height: 100%;
+      background-color: #dce6f1;
+      position: relative;
+    }
+
+    /* Input di atas kotak */
+    .input-top {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Input di kanan kotak */
+    .input-right {
+      position: absolute;
+      top: 50%;
+      right: -160px;
+      transform: translateY(-50%);
+    }
+
+    /* Input di bawah kotak */
+    .input-bottom {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Input di kiri kotak */
+    .input-left {
+      position: absolute;
+      top: 50%;
+      left: -160px;
+      transform: translateY(-50%);
+    }
+  </style>
+  <script type="text/javascript">
+    function hitungKotak() {
+        var sisi = parseFloat(document.getElementById("sisi").value);
+        if (!isNaN(sisi) && sisi > 0) {
+            var luas = sisi * sisi;
+            var keliling = 4 * sisi;
+            document.getElementById("luas").value = luas;
+            document.getElementById("keliling").value = keliling;
+        } else {
+            document.getElementById("luas").value = '';
+            document.getElementById("keliling").value = '';
+        }
+    }
+</script>
+</head>
+<body>
+   <form autocomplete="off">
+    <h4>Menghitung Luas & Keliling Kotak</h4>
+      <table>
+         <tr>
+              <td>Sisi</td>
+              <td>:</td>
+              <td><input type="text" id="sisi" name="sisi" placeholder="cm"></td>
+         </tr>
+         <tr>
+              <td>Luas</td>
+              <td>:</td>
+              <td><input type="text"  id="luas" name="luas" disabled size="8" placeholder="cm²"></td>
+         </tr>
+         <tr>
+              <td>Keliling</td>
+              <td>:</td>
+              <td><input type="text"  id="keliling" name="keliling" disabled size="8" placeholder="cm"></td>
+         </tr>
+         <tr>
+              <td></td>
+              <td></td>
+              <td><input type="button" value="Hitung" onClick="hitungKotak();"></td>
+         </tr>
+        </table>
+    </form>
+
+  <div class="container">
+    <input type="text" class="input-top" placeholder="Input di atas">
+    <input type="text" class="input-right" placeholder="Input di kanan">
+    <input type="text" class="input-bottom" placeholder="Input di bawah">
+    <input type="text" class="input-left" placeholder="Input di kiri">
+
+    <div class="box">
+      <p style="text-align:center; padding-top:80px;">Ini adalah kotak utama</p>
+    </div>
+  </div>
+
+</body>
+</html>
